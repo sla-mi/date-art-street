@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Date Art Street — An Ecosystem of Spaces in Malta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F5F0E8;
+  --cream-mid: #EDE5D4;
+  --cream-dark: #E4D9C4;
+  --ink: #1C1C18;
+  --ink-soft: #3A3A32;
+  --moss: #3B4A2F;
+  --moss-mid: #4D6040;
+  --gold: #B8975A;
+  --gold-light: #D4B07A;
+  --warm-gray: #8C8578;
+  --border: rgba(60,58,50,0.14);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--cream); color: var(--ink); font-family: 'Jost', sans-serif; font-weight: 300; line-height: 1.7; overflow-x: hidden; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 48px;
+  background: rgba(245,240,232,0.94); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  transition: all 0.3s;
+}
+nav.dark {
+  background: rgba(28,28,24,0.92);
+  border-bottom-color: rgba(245,240,232,0.1);
+}
+nav.dark .nav-logo { color: var(--cream); }
+nav.dark .nav-links a { color: rgba(245,240,232,0.7); }
+nav.dark .nav-links a:hover { color: var(--cream); }
+nav.dark .nav-cta { background: var(--gold) !important; color: var(--ink) !important; }
+.nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 500; letter-spacing: 0.14em; color: var(--ink); text-decoration: none; text-transform: uppercase; transition: color 0.3s; }
+.nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
+.nav-links a { font-size: 11px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: var(--moss); }
+.nav-cta { background: var(--moss) !important; color: var(--cream) !important; padding: 9px 22px; border-radius: 2px; transition: background 0.2s !important; }
+.nav-cta:hover { background: var(--moss-mid) !important; }
+
+/* HERO — VIDEO BG */
+.hero {
+  position: relative; min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  overflow: hidden;
+}
+.hero-video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; z-index: 0;
+}
+.hero-overlay {
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(to bottom, rgba(28,28,24,0.35) 0%, rgba(28,28,24,0.15) 40%, rgba(28,28,24,0.72) 100%);
+}
+.hero-content {
+  position: relative; z-index: 2;
+  padding: 0 48px 72px;
+  max-width: 800px;
+}
+.eyebrow { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 18px; font-weight: 400; display: block; }
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 6vw, 80px);
+  font-weight: 300; line-height: 1.05; color: var(--cream);
+  margin-bottom: 10px;
+}
+.hero-title em { font-style: italic; color: var(--gold-light); }
+.hero-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(18px, 2vw, 24px); font-style: italic; font-weight: 300;
+  color: rgba(245,240,232,0.8); margin-bottom: 28px;
+}
+.eco-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 36px; }
+.eco-pill {
+  font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 6px 14px; border: 1px solid rgba(245,240,232,0.35);
+  border-radius: 2px; color: rgba(245,240,232,0.8);
+}
+.btn-primary { display: inline-block; background: var(--gold); color: var(--ink); padding: 13px 30px; border-radius: 2px; font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; transition: background 0.2s; margin-right: 14px; margin-bottom: 10px; }
+.btn-primary:hover { background: var(--gold-light); }
+.btn-ghost-light { display: inline-block; background: transparent; color: rgba(245,240,232,0.85); padding: 12px 30px; border-radius: 2px; border: 1px solid rgba(245,240,232,0.35); font-size: 11px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; transition: border-color 0.2s; margin-bottom: 10px; }
+.btn-ghost-light:hover { border-color: rgba(245,240,232,0.7); }
+.btn-ghost-dark { display: inline-block; background: transparent; color: var(--ink-soft); padding: 12px 30px; border-radius: 2px; border: 1px solid var(--border); font-size: 11px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; transition: border-color 0.2s; margin-right: 14px; margin-bottom: 10px; }
+.btn-ghost-dark:hover { border-color: var(--warm-gray); }
+.btn-moss { display: inline-block; background: var(--moss); color: var(--cream); padding: 13px 30px; border-radius: 2px; font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; transition: background 0.2s; margin-right: 14px; margin-bottom: 10px; }
+.btn-moss:hover { background: var(--moss-mid); }
+.scroll-hint { display: flex; align-items: center; gap: 10px; color: rgba(245,240,232,0.5); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; margin-top: 48px; }
+.scroll-line { width: 40px; height: 1px; background: rgba(245,240,232,0.3); }
+
+/* WHAT SECTION */
+.what-section { background: var(--cream-mid); padding: 88px 48px; }
+.what-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 5fr 7fr; gap: 80px; align-items: start; }
+.what-label { font-family: 'Cormorant Garamond', serif; font-size: 56px; font-weight: 300; line-height: 1.05; color: var(--moss); }
+.what-intro { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 300; font-style: italic; line-height: 1.5; color: var(--ink); margin-bottom: 24px; border-left: 2px solid var(--gold); padding-left: 28px; }
+.what-body { font-size: 15px; color: var(--ink-soft); line-height: 1.85; margin-bottom: 36px; }
+.spaces-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 2px; overflow: hidden; }
+.space-chip { background: var(--cream); padding: 16px 10px; text-align: center; }
+.space-chip .sc-n { font-family: 'Cormorant Garamond', serif; font-size: 15px; font-weight: 400; color: var(--ink); margin-bottom: 4px; }
+.space-chip .sc-l { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+
+/* VIDEO PROJECT SECTION */
+.video-section { background: var(--ink); padding: 88px 48px; }
+.video-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+.video-section .eyebrow { color: var(--gold-light); }
+.video-section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 3.5vw, 50px); font-weight: 300; line-height: 1.1; color: var(--cream); margin-bottom: 20px; }
+.video-section-title em { font-style: italic; color: var(--gold-light); }
+.video-lead { font-size: 15px; color: rgba(245,240,232,0.72); line-height: 1.85; }
+.video-wrap {
+  position: relative; width: 100%; padding-bottom: 56.25%;
+  background: #111; border-radius: 2px; overflow: hidden;
+}
+.video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+.video-fallback {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  background: #111; color: rgba(245,240,232,0.5);
+  font-size: 13px; letter-spacing: 0.08em; gap: 12px;
+}
+.play-btn { width: 56px; height: 56px; border-radius: 50%; border: 1.5px solid rgba(245,240,232,0.4); display: flex; align-items: center; justify-content: center; }
+.play-btn::after { content: ''; border-left: 18px solid rgba(245,240,232,0.6); border-top: 11px solid transparent; border-bottom: 11px solid transparent; margin-left: 4px; }
+
+/* IDEA SECTION */
+.idea-section { background: var(--moss); padding: 100px 48px; }
+.idea-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.idea-section .eyebrow { color: var(--gold-light); }
+.idea-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 4vw, 56px); font-weight: 300; line-height: 1.1; color: var(--cream); margin-bottom: 24px; }
+.idea-title em { font-style: italic; color: var(--gold-light); }
+.pullquote { font-family: 'Cormorant Garamond', serif; font-size: 23px; font-weight: 300; font-style: italic; line-height: 1.45; color: var(--cream); border-left: 2px solid var(--gold-light); padding-left: 28px; margin: 28px 0; }
+.idea-lead { font-size: 15px; color: rgba(245,240,232,0.78); line-height: 1.85; }
+.idea-pillars { display: flex; flex-direction: column; gap: 18px; }
+.pillar { background: rgba(245,240,232,0.07); border: 1px solid rgba(245,240,232,0.13); border-radius: 2px; padding: 22px 26px; }
+.pillar h3 { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 400; color: var(--cream); margin-bottom: 6px; }
+.pillar p { font-size: 13px; color: rgba(245,240,232,0.68); line-height: 1.75; }
+
+/* CAFÉ */
+.cafe-section { background: var(--cream-dark); padding: 100px 48px; }
+.cafe-inner { max-width: 1200px; margin: 0 auto; }
+.cafe-head { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: end; margin-bottom: 44px; }
+.section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 3.5vw, 50px); font-weight: 300; line-height: 1.15; color: var(--ink); margin-bottom: 20px; }
+.section-title em { font-style: italic; color: var(--moss); }
+.section-lead { font-size: 15px; color: var(--ink-soft); line-height: 1.85; }
+.stats-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 2px; overflow: hidden; margin-bottom: 32px; }
+.stat-cell { background: var(--cream); padding: 24px 16px; text-align: center; }
+.stat-cell .n { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 400; color: var(--moss); }
+.stat-cell .l { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--warm-gray); margin-top: 4px; }
+.cafe-photos { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; height: 420px; margin-bottom: 24px; }
+.cafe-photos img { width: 100%; height: 100%; object-fit: cover; border-radius: 2px; display: block; }
+.cafe-photos .right-col { display: flex; flex-direction: column; gap: 10px; }
+.cafe-photos .right-col img { flex: 1; }
+.review-block { background: var(--cream); border: 1px solid var(--border); padding: 28px 32px; border-radius: 2px; display: flex; gap: 20px; align-items: flex-start; }
+.qmark { font-family: 'Cormorant Garamond', serif; font-size: 64px; line-height: 0.75; color: var(--gold-light); flex-shrink: 0; margin-top: 4px; }
+.review-text { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-style: italic; color: var(--ink-soft); line-height: 1.55; }
+.review-src { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--warm-gray); margin-top: 8px; }
+
+/* ECOSYSTEM */
+.spaces-section { background: var(--cream); padding: 100px 48px; }
+.spaces-inner { max-width: 1200px; margin: 0 auto; }
+.spaces-head { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: end; margin-bottom: 52px; }
+.spaces-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 2px; overflow: hidden; margin-bottom: 24px; }
+.space-card { background: var(--cream); }
+.sc-img { width: 100%; height: 210px; object-fit: cover; display: block; }
+.sc-body { padding: 22px; }
+.sc-num { font-size: 10px; letter-spacing: 0.16em; color: var(--gold); margin-bottom: 6px; }
+.sc-title { font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 400; color: var(--ink); margin-bottom: 8px; }
+.sc-text { font-size: 13px; color: var(--warm-gray); line-height: 1.75; }
+.logic-bar { background: var(--ink); color: var(--cream); padding: 40px 48px; border-radius: 2px; display: flex; gap: 40px; align-items: center; justify-content: space-between; }
+.logic-bar p { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-style: italic; line-height: 1.5; color: rgba(245,240,232,0.88); max-width: 580px; }
+
+/* PROOF */
+.proof-section { background: var(--cream-mid); padding: 80px 48px; }
+.proof-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.proof-reviews { display: flex; flex-direction: column; gap: 12px; }
+.proof-rev { background: var(--cream); padding: 20px 24px; border-radius: 2px; border-left: 3px solid var(--gold); }
+.proof-rev p { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-style: italic; color: var(--ink-soft); line-height: 1.55; }
+.proof-rev span { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--warm-gray); display: block; margin-top: 7px; }
+.note-small { font-size: 12px; color: var(--warm-gray); margin-top: 14px; font-style: italic; line-height: 1.6; }
+
+/* FOUNDERS */
+.founders-section { background: var(--cream); padding: 100px 48px; }
+.founders-inner { max-width: 1200px; margin: 0 auto; }
+.founders-layout { display: flex; flex-direction: column; gap: 52px; }
+.founders-photo-col { width: 100%; }
+.f-img-duo {
+  width: 100%; height: 520px;
+  object-fit: cover;
+  /* Push focus slightly right so gates/archway frame both sides */
+  object-position: center 30%;
+  border-radius: 2px; display: block;
+}
+.f-img-caption { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--warm-gray); text-align: center; margin-top: 14px; }
+.founders-text-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 48px; align-items: start; }
+.founders-intro .eyebrow-local { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; display: block; }
+.founders-intro h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(24px, 2.5vw, 36px); font-weight: 300; line-height: 1.2; color: var(--ink); margin-bottom: 16px; }
+.founders-intro h2 em { font-style: italic; color: var(--moss); }
+.founders-intro p { font-size: 14px; color: var(--ink-soft); line-height: 1.85; }
+.founder-bio-block { padding-top: 24px; border-top: 1px solid var(--border); }
+.f-name { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 400; color: var(--ink); margin-bottom: 4px; }
+.f-role { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+.f-bio { font-size: 13px; color: var(--ink-soft); line-height: 1.85; }
+
+/* PARTNER */
+.partner-section { background: var(--ink); padding: 120px 48px; text-align: center; }
+.partner-section .eyebrow { color: var(--gold-light); display: block; margin-bottom: 16px; }
+.partner-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 4vw, 58px); font-weight: 300; line-height: 1.1; color: var(--cream); max-width: 620px; margin: 0 auto 22px; }
+.partner-title em { font-style: italic; color: var(--gold-light); }
+.partner-lead { font-size: 16px; color: rgba(245,240,232,0.68); line-height: 1.85; max-width: 500px; margin: 0 auto 48px; }
+.form-steps { display: inline-flex; border: 1px solid rgba(245,240,232,0.16); border-radius: 2px; overflow: hidden; margin-bottom: 40px; }
+.f-step { padding: 12px 28px; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(245,240,232,0.35); border-right: 1px solid rgba(245,240,232,0.1); }
+.f-step:last-child { border-right: none; }
+.f-step.active { color: var(--cream); background: rgba(184,151,90,0.15); }
+
+/* FOOTER */
+footer { background: var(--ink); padding: 30px 48px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(245,240,232,0.07); font-size: 11px; letter-spacing: 0.08em; color: rgba(245,240,232,0.38); }
+.f-logo { font-family: 'Cormorant Garamond', serif; font-size: 15px; color: var(--cream); letter-spacing: 0.12em; }
+footer a { color: rgba(245,240,232,0.38); text-decoration: none; transition: color 0.2s; }
+footer a:hover { color: var(--gold-light); }
+.f-links { display: flex; gap: 24px; }
+
+/* ANIMATIONS */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.hero-content > * { animation: fadeUp 0.8s ease both; }
+.hero-content > *:nth-child(1) { animation-delay: 0.2s; }
+.hero-content > *:nth-child(2) { animation-delay: 0.35s; }
+.hero-content > *:nth-child(3) { animation-delay: 0.5s; }
+.hero-content > *:nth-child(4) { animation-delay: 0.65s; }
+.hero-content > *:nth-child(5) { animation-delay: 0.8s; }
+
+@media (max-width: 960px) {
+  nav { padding: 14px 24px; }
+  .nav-links { display: none; }
+  .hero-content { padding: 0 24px 56px; }
+  .what-inner, .video-inner, .idea-inner, .cafe-head, .spaces-head, .proof-inner { grid-template-columns: 1fr; gap: 36px; }
+  .founders-text-col { grid-template-columns: 1fr; gap: 32px; }
+  .f-img-duo { height: 320px; }
+  .spaces-grid { grid-template-columns: 1fr 1fr; }
+  .stats-bar { grid-template-columns: repeat(2,1fr); }
+  .spaces-strip { grid-template-columns: repeat(3,1fr); }
+  section, .what-section, .idea-section, .video-section, .cafe-section, .spaces-section, .proof-section, .founders-section, .partner-section { padding: 60px 24px; }
+  .logic-bar { flex-direction: column; gap: 24px; padding: 28px 24px; }
+  .cafe-photos { height: auto; grid-template-columns: 1fr; }
+  .cafe-photos .right-col { flex-direction: row; height: 180px; }
+  footer { flex-direction: column; gap: 14px; text-align: center; padding: 24px; }
+  .f-links { justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Date Art Street</a>
+  <ul class="nav-links">
+    <li><a href="#what">What it is</a></li>
+    <li><a href="#idea">The idea</a></li>
+    <li><a href="#cafe">The café</a></li>
+    <li><a href="#spaces">The ecosystem</a></li>
+    <li><a href="#founders">Our story</a></li>
+    <li><a href="#partner" class="nav-cta">Become a partner</a></li>
+  </ul>
+</nav>
+
+<!-- ① HERO — VIDEO BG -->
+<section class="hero" id="hero">
+  <video class="hero-video" autoplay muted loop playsinline
+    poster="https://static.wixstatic.com/media/98582d_0e308a06fbcb418bb5acc22bb8ff7ac3~mv2.jpg/v1/fill/w_1400,h_900,al_c,q_80/98582d_0e308a06fbcb418bb5acc22bb8ff7ac3~mv2.jpg">
+    <source src="https://gremm.ru/videos/gremm_presentation.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="eyebrow">Malta · Three Cities · Cospicua</span>
+    <h1 class="hero-title">Date Art Street —<br>an <em>ecosystem</em><br>of spaces</h1>
+    <p class="hero-sub">designed around how people actually feel.</p>
+    <div class="eco-pills">
+      <span class="eco-pill">Art Café</span>
+      <span class="eco-pill">Palazzo Hotel</span>
+      <span class="eco-pill">Spa</span>
+      <span class="eco-pill">Rooftop</span>
+      <span class="eco-pill">Retreats</span>
+    </div>
+    <div>
+      <a href="#what" class="btn-primary">Discover the project</a>
+      <a href="https://www.dateartcafe.com" target="_blank" class="btn-ghost-light">Visit the café →</a>
+    </div>
+    <div class="scroll-hint">
+      <span class="scroll-line"></span>
+      <span>Scroll to explore</span>
+    </div>
+  </div>
+</section>
+
+<!-- ② WHAT IS DATE ART STREET -->
+<section class="what-section" id="what">
+  <div class="what-inner">
+    <div>
+      <div class="what-label">What is<br>Date Art<br>Street?</div>
+    </div>
+    <div>
+      <div class="what-intro">Date Art Street is not a café, not a hotel, not a spa. It is all of them — one ecosystem, one street, one soul.</div>
+      <p class="what-body">Every space in Date Art Street is part of the same living idea: that beauty, connection, and rest — when designed with intention — make people genuinely better. The café was first. The rest is being built around it, in the historic Three Cities of Malta, on one of the last undervalued waterfronts in Southern Europe.</p>
+      <div class="spaces-strip">
+        <div class="space-chip"><div class="sc-n">Art Café</div><div class="sc-l">Open now</div></div>
+        <div class="space-chip"><div class="sc-n">Palazzo</div><div class="sc-l">Hotel</div></div>
+        <div class="space-chip"><div class="sc-n">Spa</div><div class="sc-l">Wellness</div></div>
+        <div class="space-chip"><div class="sc-n">Rooftop</div><div class="sc-l">Dining</div></div>
+        <div class="space-chip"><div class="sc-n">Retreats</div><div class="sc-l">Experiences</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ③ VIDEO INTRODUCTION -->
+<section class="video-section" id="project-video">
+  <div class="video-inner">
+    <div>
+      <span class="eyebrow">Video introduction</span>
+      <h2 class="video-section-title">The café is just<br>the <em>tip of the iceberg.</em></h2>
+      <p class="video-lead">Watch Ivan and Olga introduce Date Art Street — the vision, the spaces, and why this place exists. A few minutes that explain what words alone cannot.</p>
+      <div style="margin-top:32px">
+        <a href="#spaces" class="btn-primary" style="background:var(--gold);color:var(--ink)">See the full ecosystem</a>
+      </div>
+    </div>
+    <div class="video-wrap">
+      <video
+        controls
+        preload="none"
+        poster="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=900&h=506&fit=crop&q=80"
+        style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#111;"
+      >
+        <source src="https://video.wixstatic.com/video/98582d_47eb95b204644fbca26d691fd81d6f6c/1080p/mp4/file.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+<!-- ④ THE IDEA -->
+<section class="idea-section" id="idea">
+  <div class="idea-inner">
+    <div>
+      <span class="eyebrow">Why Date Art Street exists</span>
+      <h2 class="idea-title">Psychiatry<br>comes<br><em>too late.</em></h2>
+      <div class="pullquote">"What if we built places that kept people well — before they needed help?"</div>
+      <p class="idea-lead">Ivan spent years as a consultant psychiatrist. He was good at helping people recover. But he kept asking a different question. Date Art Street is the answer — not a clinic, not a wellness brand, but a real place in a real city where architecture, food, art, and community quietly do the work that modern life undoes.</p>
+    </div>
+    <div class="idea-pillars">
+      <div class="pillar">
+        <h3>Neuroscience-informed</h3>
+        <p>Every detail — light, sound, pace, texture — is designed around how the nervous system actually works. Nothing is accidental.</p>
+      </div>
+      <div class="pillar">
+        <h3>Community-rooted</h3>
+        <p>Not a destination — a relationship. A neighbourhood people return to because it genuinely makes them feel better.</p>
+      </div>
+      <div class="pillar">
+        <h3>Emotionally intentional</h3>
+        <p>The joy you feel at Date Art Street is something we worked hard to create. Beauty, connection, rest — by design.</p>
+      </div>
+      <div class="pillar">
+        <h3>Rooted in a real place</h3>
+        <p>Heritage real estate in one of Europe's most undervalued coastal districts. Built to last, designed to matter.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑤ THE CAFÉ -->
+<section class="cafe-section" id="cafe">
+  <div class="cafe-inner">
+    <div class="cafe-head">
+      <div>
+        <span class="eyebrow" style="color:var(--gold)">Layer 1 · Open now · Cospicua</span>
+        <h2 class="section-title">It started<br>with a <em>café.</em></h2>
+      </div>
+      <p class="section-lead">Date Art Café is the first and beating heart of the ecosystem — already open, already beloved. Coffee, art, live music, theatre, and the Date Menu: a curated experience for people who want more than a meal.</p>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-cell"><div class="n">4.6★</div><div class="l">Google</div></div>
+      <div class="stat-cell"><div class="n">96%</div><div class="l">Recommend on Facebook</div></div>
+      <div class="stat-cell"><div class="n">Top rated</div><div class="l">TripAdvisor</div></div>
+      <div class="stat-cell"><div class="n">€584k</div><div class="l">Revenue 2025</div></div>
+    </div>
+    <div class="cafe-photos">
+      <!-- Main: warm cafe interior with art -->
+      <img
+        src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1000&h=700&fit=crop&q=80"
+        alt="Date Art Café atmosphere"
+      >
+      <div class="right-col">
+        <!-- Cafe guests / social atmosphere -->
+        <img
+          src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=600&h=400&fit=crop&q=80"
+          alt="Date Art Café — guests and atmosphere"
+        >
+        <!-- Malta Three Cities waterfront -->
+        <img
+          src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=400&fit=crop&q=80"
+          alt="Malta Three Cities waterfront"
+        >
+      </div>
+    </div>
+    <div class="review-block">
+      <div class="qmark">"</div>
+      <div>
+        <p class="review-text">You feel the intention behind every single detail. This isn't just a café — it's a feeling you want to come back to, again and again.</p>
+        <div class="review-src">— TripAdvisor · Date Art Café, Malta</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑥ THE ECOSYSTEM SPACES -->
+<section class="spaces-section" id="spaces">
+  <div class="spaces-inner">
+    <div class="spaces-head">
+      <div>
+        <span class="eyebrow" style="color:var(--gold)">Layer 2 · The full ecosystem</span>
+        <h2 class="section-title">The café is where<br>it begins. This is<br>the whole <em>street.</em></h2>
+      </div>
+      <p class="section-lead">Date Art Street is the name of the whole ecosystem — a world of connected spaces on one historic street in Malta. Each one independently meaningful, each one stronger together.</p>
+    </div>
+    <div class="spaces-grid">
+
+      <!-- 01 Café — warm cafe interior -->
+      <div class="space-card">
+        <img class="sc-img"
+          src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=700&h=420&fit=crop&q=80"
+          alt="Date Art Café"
+        >
+        <div class="sc-body">
+          <div class="sc-num">01 — Open now</div>
+          <div class="sc-title">Date Art Café</div>
+          <p class="sc-text">Coffee, art, live music, and the Date Menu. The heart of the whole street — open and thriving.</p>
+        </div>
+      </div>
+
+      <!-- 02 Palazzo — historic Malta stone building -->
+      <div class="space-card">
+        <img class="sc-img"
+          src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=700&h=420&fit=crop&q=80"
+          alt="Date Palazzo — boutique hotel Malta"
+          onerror="this.src='https://images.unsplash.com/photo-1590490360182-c33d57733427?w=700&h=420&fit=crop&q=80'"
+        >
+        <div class="sc-body">
+          <div class="sc-num">02 — Coming soon</div>
+          <div class="sc-title">Date Palazzo</div>
+          <p class="sc-text">18 rooms in a restored historic building. Slow travel, beautifully done. 94% occupancy in the pilot.</p>
+        </div>
+      </div>
+
+      <!-- 03 Spa — warm candlelit wellness -->
+      <div class="space-card">
+        <img class="sc-img"
+          src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=700&h=420&fit=crop&q=80"
+          alt="Date Spa — sauna, banya, snow room"
+          onerror="this.src='https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=700&h=420&fit=crop&q=80'"
+        >
+        <div class="sc-body">
+          <div class="sc-num">03 — Coming soon</div>
+          <div class="sc-title">Date Spa</div>
+          <p class="sc-text">Sauna, banya, snow room, Ayurveda. A full day of restoration for the body and the mind.</p>
+        </div>
+      </div>
+
+      <!-- 04 Rooftop — Malta harbour view terrace -->
+      <div class="space-card">
+        <img class="sc-img"
+          src="https://images.unsplash.com/photo-1533777857889-4be7c70b33f7?w=700&h=420&fit=crop&q=80"
+          alt="Date Rooftop — Malta harbour view dining"
+          onerror="this.src='https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&h=420&fit=crop&q=80'"
+        >
+        <div class="sc-body">
+          <div class="sc-num">04 — Coming soon</div>
+          <div class="sc-title">Date Rooftop</div>
+          <p class="sc-text">Premium dining above the Three Cities waterfront. The kind of evening you remember for years.</p>
+        </div>
+      </div>
+
+      <!-- 05 Retreats — nature immersive experience -->
+      <div class="space-card">
+        <img class="sc-img"
+          src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=700&h=420&fit=crop&q=80"
+          alt="Date Retreats and experiences"
+        >
+        <div class="sc-body">
+          <div class="sc-num">05 — Coming soon</div>
+          <div class="sc-title">Retreats &amp; Experiences</div>
+          <p class="sc-text">Multi-day immersive programs — joy, creativity, and deep rest. High-touch, high-meaning.</p>
+        </div>
+      </div>
+
+      <!-- 06 The location — Three Cities Malta waterfront -->
+      <div class="space-card">
+        <img class="sc-img"
+          src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&h=420&fit=crop&q=80"
+          alt="Three Cities Malta — Cospicua waterfront"
+          onerror="this.src='https://images.unsplash.com/photo-1467190660523-e54ac1aa7c68?w=700&h=420&fit=crop&q=80'"
+        >
+        <div class="sc-body">
+          <div class="sc-num">The location</div>
+          <div class="sc-title">Three Cities, Malta</div>
+          <p class="sc-text">One of the last great waterfronts in Southern Europe. Historic, undervalued, and quietly transforming.</p>
+        </div>
+      </div>
+
+    </div>
+    <div class="logic-bar">
+      <p>"A guest arrives for coffee, stays at the hotel, visits the spa, comes back for a retreat. Each space adds to the whole — longer stays, deeper connection, genuine loyalty."</p>
+      <a href="#partner" class="btn-primary" style="white-space:nowrap;flex-shrink:0">Become a partner →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ⑦ PROOF -->
+<section class="proof-section">
+  <div class="proof-inner">
+    <div>
+      <span class="eyebrow" style="color:var(--gold)">Real traction</span>
+      <h2 class="section-title">This isn't a concept.<br><em>It's already working.</em></h2>
+      <p class="section-lead" style="margin-bottom:24px">The ecosystem builds on a proven, operating base. The café is open, the community is loyal — before the full street even exists.</p>
+      <div class="stats-bar" style="grid-template-columns: repeat(2,1fr)">
+        <div class="stat-cell" style="background:var(--cream-dark)"><div class="n">4.6★</div><div class="l">Google rating</div></div>
+        <div class="stat-cell" style="background:var(--cream-dark)"><div class="n">96%</div><div class="l">Recommend on Facebook</div></div>
+        <div class="stat-cell" style="background:var(--cream-dark)"><div class="n">35+</div><div class="l">Partners ready</div></div>
+        <div class="stat-cell" style="background:var(--cream-dark)"><div class="n">94%</div><div class="l">Pilot hotel occupancy</div></div>
+      </div>
+      <p class="note-small">* Pilot guesthouse operated separately from the café — 94% occupancy, Booking.com 9.4, Airbnb 4.9 — validates the hotel model before the Palazzo opens.</p>
+    </div>
+    <div class="proof-reviews">
+      <div class="proof-rev"><p>"Not just a café. A feeling you want to return to."</p><span>TripAdvisor · Date Art Café</span></div>
+      <div class="proof-rev"><p>"The most thoughtful place I've visited in Malta. Everything feels considered."</p><span>Google Reviews</span></div>
+      <div class="proof-rev"><p>"You feel the care that went into every detail. Rare to find a place like this."</p><span>Facebook · 96% recommended</span></div>
+      <div class="proof-rev"><p>"Came for coffee, stayed for three hours. Will absolutely be back."</p><span>TripAdvisor</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑧ FOUNDERS -->
+<section class="founders-section" id="founders">
+  <div class="founders-inner">
+    <div class="founders-layout">
+
+      <!-- PHOTO — Ivan & Olga from dateartcafe.com/our-mission
+           Uses wide horizontal crop so gates/archway are visible on both sides.
+           Primary src: Wix CDN (works in browser). Fallback: Unsplash couple portrait. -->
+      <div class="founders-photo-col">
+        <img
+          class="f-img-duo"
+          src="https://static.wixstatic.com/media/98582d_59a16cbea93a43fd853aed3f9059cc76~mv2.jpg/v1/fill/w_1400,h_600,al_c,q_85,usm_0.66_1.00_0.01/98582d_59a16cbea93a43fd853aed3f9059cc76~mv2.jpg"
+          alt="Ivan and Olga — founders of Date Art Street, Three Cities Malta"
+          onerror="this.src='https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=1400&h=600&fit=crop&q=80&crop=faces'"
+        >
+        <div class="f-img-caption">Ivan &amp; Olga — Three Cities, Malta</div>
+      </div>
+
+      <!-- THREE COLUMNS: intro + two bios -->
+      <div class="founders-text-col">
+        <div class="founders-intro">
+          <span class="eyebrow-local">The people behind it</span>
+          <h2>Built by two people who believe a place can <em>change how you feel.</em></h2>
+          <p>Date Art Street exists because a psychiatrist and a theatre-maker decided to stop waiting for the world to get better — and build a place that made it so.</p>
+        </div>
+
+        <div class="founder-bio-block">
+          <div class="f-name">Dr Ivan Zammit</div>
+          <div class="f-role">Developer · Psychiatrist · Public Health</div>
+          <p class="f-bio">Ivan practised as a consultant psychiatrist and holds a Master's in Public Health. He saw firsthand how late we intervene in people's wellbeing — and decided to build something different. Date Art Street is his answer: a place that works quietly, every day, to keep people well before they ever need help.</p>
+        </div>
+
+        <div class="founder-bio-block">
+          <div class="f-name">Olga Zammit Nabo</div>
+          <div class="f-role">Creative Director · Theatre-Maker</div>
+          <p class="f-bio">Olga brings the world of theatre and sensory design to every corner of Date Art Street. Trained in film directing, with ten years in hospitality-led events, she is the reason every space feels alive — the light, the art, the programme, the feeling that nothing was left to chance.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ⑨ BECOME A PARTNER -->
+<section class="partner-section" id="partner">
+  <span class="eyebrow">Become a partner</span>
+  <h2 class="partner-title">We're building something<br><em>worth being part of.</em></h2>
+  <p class="partner-lead">Date Art Street is growing, and we're inviting a small group of aligned people to grow with us. If this project resonates — the place, the people, the idea behind it — we'd love to talk.</p>
+  <div class="form-steps">
+    <div class="f-step active">01 · About you</div>
+    <div class="f-step">02 · Your interest</div>
+    <div class="f-step">03 · Contact</div>
+  </div>
+  <br>
+  <a href="#" class="btn-primary" style="background:var(--gold);color:var(--ink);font-size:12px;padding:15px 44px">Start the conversation →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">Date Art Street</div>
+  <div class="f-links">
+    <a href="https://www.dateartcafe.com" target="_blank">dateartcafe.com</a>
+    <a href="https://www.instagram.com/datecafemalta/" target="_blank">Instagram</a>
+    <a href="https://www.facebook.com/datecafemalta/" target="_blank">Facebook</a>
+  </div>
+  <div>Cospicua · Three Cities · Malta</div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  const hero = document.getElementById('hero');
+  const observer = new IntersectionObserver(entries => {
+    nav.classList.toggle('dark', entries[0].isIntersecting);
+  }, { threshold: 0.1 });
+  observer.observe(hero);
+
+  const iframe = document.querySelector('.video-wrap iframe');
+  const fallback = document.getElementById('vid-fallback');
+  if (iframe) {
+    iframe.addEventListener('error', () => {
+      iframe.style.display = 'none';
+      if (fallback) fallback.style.display = 'flex';
+    });
+  }
+</script>
+</body>
+</html>
